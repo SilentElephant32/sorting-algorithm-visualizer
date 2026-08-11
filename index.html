@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Sorting Algorithm Visualizer</h1>
+    
+    <div class="controls">
+        <div class="control-group">
+            <button id="generate-btn">Generate New Array</button>
+            <label for="array-size">Array Size:</label>
+            <input type="range" id="array-size" min="3" max="200" value="20">
+            <span id="array-size-value">20</span>
+            <button id="bogo-array-btn" style="display:none;">Generate Small Array (Bogo)</button>
+        </div>
+        
+        <div class="control-group">
+            <label for="algorithm-select">Algorithm:</label>
+            <select id="algorithm-select">
+                <optgroup label="Simple Algorithms">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                </optgroup>
+                <optgroup label="Efficient Algorithms">
+                    <option value="quick">Quick Sort</option>
+                    <option value="merge">Merge Sort</option>
+                    <option value="heap">Heap Sort</option>
+                </optgroup>
+                <optgroup label="Other Algorithms">
+                    <option value="shell">Shell Sort</option>
+                    <option value="cocktail">Cocktail Sort</option>
+                    <option value="gnome">Gnome Sort</option>
+                    <option value="comb">Comb Sort</option>
+                    <option value="radix">Radix Sort</option>
+                    <option value="counting">Counting Sort</option>
+                </optgroup>
+                <optgroup label="Fun Algorithms">
+                    <option value="bogo">Bogo Sort (Warning: Very Slow!)</option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="delay-slider">Speed:</label>
+            <input type="range" id="delay-slider" min="0.5" max="500" value="100" step="0.5">
+            <span id="delay-value">100ms</span>
+        </div>
+        
+        <button id="sort-btn">Start Sorting</button>
+    </div>
+
+    <div id="stats">
+        <div class="stat">
+            <span class="stat-label">Comparisons:</span>
+            <span id="comparisons">0</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Swaps:</span>
+            <span id="swaps">0</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Time Taken:</span>
+            <span id="time-taken">0ms</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Algorithm:</span>
+            <span id="current-algorithm">-</span>
+        </div>
+    </div>
+
+    <div id="legend">
+        <h3>Color Legend</h3>
+        <div class="legend-items">
+            <div class="legend-item">
+                <div class="legend-color default"></div>
+                <span>Unsorted</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color comparing"></div>
+                <span>Comparing</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color swapping"></div>
+                <span>Swapping</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color sorted"></div>
+                <span>Sorted</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color pivot"></div>
+                <span>Pivot</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color merged"></div>
+                <span>Merging</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color heap"></div>
+                <span>Heap Op</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color gap"></div>
+                <span>Gap</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color shuffling"></div>
+                <span>Shuffling</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="array-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
